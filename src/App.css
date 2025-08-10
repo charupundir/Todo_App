@@ -1,0 +1,142 @@
+/* Make sure root takes full viewport height and centers content */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+#root {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f9fafb; /* Soft background */
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Main app container with rounded corners, shadow and padding */
+.main-app-container {
+  background-color: white;
+  max-width: 480px;
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(59, 130, 246, 0.1); /* soft blue shadow */
+  padding: 32px 28px;
+}
+
+/* Scrollable todo list with custom scrollbar */
+ul {
+  max-height: 320px;
+  overflow-y: auto;
+  padding-left: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+ul::-webkit-scrollbar {
+  width: 8px;
+}
+
+ul::-webkit-scrollbar-thumb {
+  background-color: rgba(59, 130, 246, 0.5); /* blue with opacity */
+  border-radius: 8px;
+}
+
+ul::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+/* Todo item hover and focus effect */
+li {
+  transition: background-color 0.25s ease;
+  border-radius: 8px;
+}
+
+li:hover, li:focus-within {
+  background-color: #e0e7ff; /* Tailwind indigo-100 */
+}
+
+/* Button hover and focus states */
+button:hover {
+  opacity: 0.9;
+  transform: scale(1.03);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* Form input styling */
+input[type="text"] {
+  border: 1px solid #d1d5db; /* Tailwind gray-300 */
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 16px;
+  color: #374151; /* Tailwind gray-700 */
+  transition: border-color 0.2s ease-in-out;
+  width: 100%;
+}
+
+input[type="text"]:focus {
+  border-color: #3b82f6; /* Tailwind blue-500 */
+  box-shadow: 0 0 5px rgba(59, 130, 246, 0.4);
+  outline: none;
+}
+
+/* Button styles in form and controls */
+button {
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 10px 16px;
+  font-size: 16px;
+  border: none;
+}
+
+button.add-btn {
+  background-color: #3b82f6; /* blue-500 */
+  color: white;
+}
+
+button.add-btn:hover {
+  background-color: #2563eb; /* blue-600 */
+}
+
+button.cancel-btn {
+  background: transparent;
+  color: #6b7280; /* gray-500 */
+  padding: 10px 12px;
+}
+
+button.cancel-btn:hover {
+  color: #374151; /* gray-700 */
+}
+
+/* Navigation filter buttons */
+nav button {
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+nav button.active {
+  background-color: #3b82f6;
+  color: white;
+  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+}
+
+nav button:not(.active):hover {
+  background-color: #e0e7ff;
+  color: #3b82f6;
+}
+
+/* Todo item text styling */
+.todo-text {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* Completed todo text style */
+.todo-text.completed {
+  color: #9ca3af; /* gray-400 */
+  text-decoration: line-through;
+}

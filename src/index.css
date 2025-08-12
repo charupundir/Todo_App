@@ -1,6 +1,4 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "Tailwindcss";
 
 /* Global font and color settings for clean look */
 body {
